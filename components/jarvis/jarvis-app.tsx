@@ -15,7 +15,7 @@ export function JarvisApp() {
         <HomeScreen
           userName={userName}
           dark={dark}
-          onToggleTheme={() => setDark((d) => !d)}
+          onSetDark={setDark}
           onSignOut={() => setUserName(null)}
         />
       ) : (

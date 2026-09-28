@@ -1,4 +1,4 @@
-import { Mic, Square } from 'lucide-react'
+import { MessageCircle, Mic, Square } from 'lucide-react'
 import { VOICE_LABELS, type VoiceState } from '@/lib/jarvis-data'
 import { cn } from '@/lib/utils'
 
@@ -22,13 +22,37 @@ function Waveform({ active, side }: { active: boolean; side: 'left' | 'right' })
   )
 }
 
-export function VoiceBar({ state, dogName, onToggle }: { state: VoiceState; dogName: string; onToggle: () => void }) {
+export function VoiceBar({
+  state,
+  dogName,
+  onToggle,
+  chatOpen,
+  onToggleChat,
+}: {
+  state: VoiceState
+  dogName: string
+  onToggle: () => void
+  chatOpen: boolean
+  onToggleChat: () => void
+}) {
   const active = state !== 'idle'
   const animating = state === 'listening' || state === 'speaking'
 
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-40 px-4 pb-5">
       <div className="pointer-events-auto flex items-center gap-2 rounded-[2rem] border bg-glass px-3 py-3 shadow-[0_16px_40px_-12px_rgba(31,42,68,0.35)] backdrop-blur-xl">
+        <button
+          type="button"
+          onClick={onToggleChat}
+          aria-pressed={chatOpen}
+          aria-label={chatOpen ? 'Ocultar chat' : 'Abrir chat'}
+          className={cn(
+            'flex size-10 shrink-0 items-center justify-center rounded-full border transition-colors',
+            chatOpen ? 'bg-primary text-primary-foreground' : 'bg-card',
+          )}
+        >
+          <MessageCircle className="size-4" />
+        </button>
         <Waveform active={animating} side="left" />
 
         <div className="relative flex flex-col items-center">

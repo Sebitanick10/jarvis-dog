@@ -106,6 +106,53 @@
   --animate-hop: hop 0.6s ease-in-out infinite;
   --animate-wave-bar: wave-bar 0.9s ease-in-out infinite;
   --animate-ring: ring 1.8s ease-out infinite;
+  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+  --animate-bounce-pug: bounce-pug 0.45s ease-in-out infinite;
+  --animate-sway: sway 5s ease-in-out infinite;
+  --animate-stomp: stomp 0.9s ease-in-out infinite;
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(0deg) translateY(0);
+    }
+    25% {
+      transform: rotate(-2.5deg) translateY(-3px);
+    }
+    75% {
+      transform: rotate(2.5deg) translateY(-3px);
+    }
+  }
+  @keyframes bounce-pug {
+    0%,
+    100% {
+      transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(2deg);
+    }
+  }
+  @keyframes sway {
+    0%,
+    100% {
+      transform: translateX(0) rotate(0deg);
+    }
+    50% {
+      transform: translateX(4px) rotate(1deg);
+    }
+  }
+  @keyframes stomp {
+    0%,
+    100% {
+      transform: translateY(0) scale(1, 1);
+    }
+    40% {
+      transform: translateY(-4px) scale(1.03, 0.98);
+    }
+    70% {
+      transform: translateY(0) scale(0.98, 1.02);
+    }
+  }
 
   @keyframes float {
     0%,

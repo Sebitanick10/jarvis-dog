@@ -40,7 +40,7 @@ export function CharacterSelector({ selectedId, onSelect }: { selectedId: string
                 />
               </span>
               <span className={cn('truncate text-[11px] leading-tight', selected ? 'font-bold' : 'font-medium')}>
-                {dog.name}
+                {dog.breed}
               </span>
             </button>
           )
