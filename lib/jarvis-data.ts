@@ -1,22 +1,69 @@
 export type VoiceState = 'idle' | 'listening' | 'thinking' | 'speaking'
 
-export type DogSkin = {
+export type DogCharacter = {
   id: string
   name: string
-  codename: string
+  nickname: string
   image: string
+  personality: string
+  greeting: string
+  reply: string
+  swatch: 'sky' | 'peach' | 'lavender' | 'mint'
 }
 
-export const DOG_SKINS: DogSkin[] = [
-  { id: 'german-shepherd', name: 'Pastor Alemán', codename: 'K9-ALPHA', image: '/dogs/german-shepherd.png' },
-  { id: 'doberman', name: 'Dóberman', codename: 'K9-SHADOW', image: '/dogs/doberman.png' },
-  { id: 'husky', name: 'Husky', codename: 'K9-FROST', image: '/dogs/husky.png' },
-  { id: 'labrador', name: 'Labrador', codename: 'K9-SOLAR', image: '/dogs/labrador.png' },
+export const DOG_CHARACTERS: DogCharacter[] = [
+  {
+    id: 'german-shepherd',
+    name: 'Pastor Alemán',
+    nickname: 'Max',
+    image: '/dogs/pixar-german-shepherd.png',
+    personality: 'Leal y organizado',
+    greeting: '¡Hola! Soy Max. Todo en orden y listo para ayudarte.',
+    reply: 'Entendido. Ya lo he anotado en tu agenda.',
+    swatch: 'sky',
+  },
+  {
+    id: 'pug',
+    name: 'Pug',
+    nickname: 'Pancho',
+    image: '/dogs/pixar-pug.png',
+    personality: 'Divertido y bromista',
+    greeting: '¡Guau guau! Pancho al rescate. ¿Qué travesura hacemos hoy?',
+    reply: '¡Hecho! Más rápido que yo persiguiendo una galleta.',
+    swatch: 'peach',
+  },
+  {
+    id: 'french-bulldog',
+    name: 'Bulldog Francés',
+    nickname: 'Coco',
+    image: '/dogs/pixar-french-bulldog.png',
+    personality: 'Elegante y tranquilo',
+    greeting: 'Bonjour. Soy Coco, con calma lo resolvemos todo.',
+    reply: 'Listo, con mucho estilo. ¿Algo más?',
+    swatch: 'lavender',
+  },
+  {
+    id: 'dogo-argentino',
+    name: 'Dogo Argentino',
+    nickname: 'Nieve',
+    image: '/dogs/pixar-dogo-argentino.png',
+    personality: 'Valiente y enérgico',
+    greeting: '¡Qué tal, che! Soy Nieve. Con toda la energía para tu día.',
+    reply: '¡Ya está! Tarea cumplida, vamos por la siguiente.',
+    swatch: 'mint',
+  },
 ]
+
+export const SWATCH_BG: Record<DogCharacter['swatch'], string> = {
+  sky: 'bg-sky',
+  peach: 'bg-peach',
+  lavender: 'bg-lavender',
+  mint: 'bg-mint',
+}
 
 export const VOICE_LABELS: Record<VoiceState, string> = {
   idle: 'Toca para hablar',
-  listening: 'Escuchando…',
-  thinking: 'Procesando…',
-  speaking: 'JARVIS está hablando',
+  listening: 'Te escucho…',
+  thinking: 'Pensando…',
+  speaking: 'Hablando',
 }

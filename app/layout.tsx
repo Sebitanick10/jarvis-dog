@@ -1,15 +1,15 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Geist, Orbitron } from 'next/font/google'
+import { Geist, Nunito } from 'next/font/google'
 import './globals.css'
 
 const geist = Geist({ subsets: ['latin'], variable: '--font-geist' })
-const orbitron = Orbitron({ subsets: ['latin'], variable: '--font-orbitron' })
+const nunito = Nunito({ subsets: ['latin'], variable: '--font-nunito', weight: ['600', '700', '800', '900'] })
 
 export const metadata: Metadata = {
-  title: 'JARVIS Dog AI — Asistente de voz',
+  title: 'JARVIS Dog AI — Tu asistente de voz peludo',
   description:
-    'JARVIS Dog AI: tu asistente de voz con avatar canino futurista. Agenda, WhatsApp, llamadas y email con tu voz.',
+    'JARVIS Dog AI: un asistente de voz amigable con avatares de perritos 3D. Gestiona tu agenda, WhatsApp, llamadas y correo con tu voz.',
   generator: 'v0.app',
   icons: {
     icon: [
@@ -22,8 +22,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#04060c',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f8f9fa' },
+    { media: '(prefers-color-scheme: dark)', color: '#171e33' },
+  ],
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -35,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="es" className={`${geist.variable} ${orbitron.variable} bg-background`}>
+    <html lang="es" className={`${geist.variable} ${nunito.variable} bg-background`}>
       <body className="antialiased">
         {children}
         {process.env.NODE_ENV === 'production' && <Analytics />}

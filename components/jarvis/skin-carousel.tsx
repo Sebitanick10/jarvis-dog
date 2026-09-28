@@ -1,52 +1,51 @@
-'use client'
-
 import Image from 'next/image'
-import { Check } from 'lucide-react'
-import { DOG_SKINS } from '@/lib/jarvis-data'
+import { DOG_CHARACTERS, SWATCH_BG } from '@/lib/jarvis-data'
 import { cn } from '@/lib/utils'
 
-export function SkinCarousel({ selectedId, onSelect }: { selectedId: string; onSelect: (id: string) => void }) {
+export function CharacterSelector({ selectedId, onSelect }: { selectedId: string; onSelect: (id: string) => void }) {
   return (
-    <section aria-labelledby="skins-title" className="mt-6">
-      <div className="flex items-baseline justify-between px-5">
-        <h3 id="skins-title" className="font-display text-xs font-semibold tracking-[0.25em]">
-          MÓDULO DE SKIN
-        </h3>
-        <span className="text-xs text-muted-foreground">Desliza →</span>
-      </div>
-
-      <ul className="mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto no-scrollbar px-5 pb-1">
-        {DOG_SKINS.map((skin) => {
-          const selected = skin.id === selectedId
+    <section aria-labelledby="selector-title" className="mt-5 px-5">
+      <h2 id="selector-title" className="sr-only">
+        Elige tu perrito
+      </h2>
+      <div role="radiogroup" aria-labelledby="selector-title" className="flex gap-2 overflow-x-auto rounded-3xl border bg-card p-2 shadow-sm">
+        {DOG_CHARACTERS.map((dog) => {
+          const selected = dog.id === selectedId
           return (
-            <li key={skin.id} className="snap-start">
-              <button
-                type="button"
-                onClick={() => onSelect(skin.id)}
-                aria-pressed={selected}
+            <button
+              key={dog.id}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => onSelect(dog.id)}
+              className={cn(
+                'flex min-w-0 flex-1 flex-col items-center gap-1 rounded-2xl px-1 py-2 transition-all',
+                selected ? 'bg-muted' : 'opacity-90 hover:opacity-100',
+              )}
+            >
+              <span
                 className={cn(
-                  'relative flex w-28 flex-col items-center gap-2 rounded-2xl border bg-card/80 p-2.5 transition-all',
-                  selected
-                    ? 'border-accent shadow-[0_0_24px_rgba(228,180,71,0.35)]'
-                    : 'hover:border-primary/60',
+                  'relative size-12 overflow-hidden rounded-full ring-offset-2 ring-offset-card transition-all',
+                  SWATCH_BG[dog.swatch],
+                  selected && 'scale-110 ring-2 ring-primary',
                 )}
               >
-                <div className="relative size-20 overflow-hidden rounded-xl bg-black">
-                  <Image src={skin.image} alt="" fill sizes="80px" className="object-cover" />
-                </div>
-                <span className="text-xs font-medium">{skin.name}</span>
-                <span className="font-display text-[8px] tracking-widest text-muted-foreground">{skin.codename}</span>
-                {selected && (
-                  <span className="absolute right-1.5 top-1.5 flex size-5 items-center justify-center rounded-full bg-accent text-accent-foreground">
-                    <Check className="size-3" aria-hidden="true" />
-                    <span className="sr-only">Seleccionado</span>
-                  </span>
-                )}
-              </button>
-            </li>
+                <Image
+                  src={dog.image}
+                  alt=""
+                  fill
+                  sizes="48px"
+                  loading="eager"
+                  className="origin-[50%_28%] scale-[3.2] object-cover mix-blend-multiply"
+                />
+              </span>
+              <span className={cn('truncate text-[11px] leading-tight', selected ? 'font-bold' : 'font-medium')}>
+                {dog.name}
+              </span>
+            </button>
           )
         })}
-      </ul>
+      </div>
     </section>
   )
 }
